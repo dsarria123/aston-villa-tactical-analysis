@@ -1,0 +1,35 @@
+
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Aston Villa Tactical Analysis"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: report.qmd
+        text: Report
+      - text: Technical Details
+        menu:
+          - href: data-collection/data-collection.ipynb
+            text: Data Collection
+          - href: data-cleaning/data-cleaning.ipynb
+            text: Data Cleaning
+          - href: EDA/eda.ipynb
+            text: Exploratory Data Analysis
+          - href: Unsupervised-Learning/usl.ipynb
+            text: Unsupervised Learning
+          - href: Supervised-Learning/sl.ipynb
+            text: Supervised Learning
+          - href: llm_usage_log.qmd
+            text: LLM Usage
+          - href: progress_log.qmd
+            text: Progress Log
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true

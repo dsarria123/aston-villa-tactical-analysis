@@ -1,0 +1,69 @@
+---
+title: "Aston Villa Tactical Analysis"
+subtitle: "An Analysis of Attacking Patterns Under Unai Emery"
+---
+
+# Project Overview
+
+Football tactics play an important role in determining how teams create scoring opportunities and perform during matches. This project investigates Aston Villa's attacking style under Unai Emery using Premier League event data. It examines passing patterns, attacking sequences and shot quality to identify recurring characteristics of the team's approach.
+
+The project combines exploratory data analysis, unsupervised learning and supervised machine learning to investigate how Aston Villa construct attacks, how their patterns compare with other Premier League teams, and whether characteristics of attacking sequences can help explain the quality of the chances created.
+
+# Significance
+
+Understanding attacking patterns provides insight into how football teams create opportunities and how tactical approaches differ between teams. Analysing event data makes it possible to identify patterns that may not be immediately apparent through watching matches alone.
+
+This project is relevant to football analysts, coaches and researchers interested in tactical performance. By examining passing behaviour, attacking sequences and expected goals (xG), the analysis aims to provide a more detailed understanding of Aston Villa's attacking approach under Unai Emery.
+
+It also demonstrates how data science and machine learning can be applied to football analytics to identify patterns, compare playing styles and investigate factors associated with shot quality.
+
+# Research Questions
+
+The project investigates the following research questions:
+
+1. What are the main characteristics of Aston Villa's attacking style under Unai Emery?
+2. How does Aston Villa's passing behaviour compare with the wider Premier League?
+3. Which areas of the pitch are most frequently used during Aston Villa's attacking sequences?
+4. Can unsupervised learning identify recurring patterns or distinct types of attacking sequences?
+5. Which characteristics of attacking sequences are associated with higher-quality scoring opportunities?
+6. Can supervised machine learning models predict whether a shot will have a high expected goals (xG) value?
+
+# Related Work and Literature Review
+
+Previous research has demonstrated how football event data can be used to understand team tactics and playing styles. Passing networks are particularly useful for identifying relationships between players, important areas of the pitch and patterns of ball movement. Caicedo-Parada et al. (2020) reviewed research on passing networks and their application to analysing tactical behaviour in football. This provides a foundation for examining Aston Villa's passing patterns and attacking structure.
+
+Research has also explored how teams develop identifiable playing styles. Fernández-Navarro et al. (2019) examined the effectiveness of different styles of play in elite football, including possession-based approaches and counterattacking. Their work highlights the importance of considering tactical approaches within the context of match conditions and opposition when evaluating team performance.
+
+Expected goals (xG) is another important measure in football analytics. Anzer and Bauer (2021) developed a goal-scoring probability model using event and positional data to estimate the quality of scoring opportunities. More recently, Dwyer et al. (2024) investigated the use of preceding event sequences to improve expected goals predictions. Their research supports the investigation of attacking events leading up to a shot rather than considering shot characteristics in isolation.
+
+Although previous research has examined passing networks, playing styles and expected goals, this project applies these approaches specifically to Aston Villa under Unai Emery. It investigates the team's attacking patterns and explores whether characteristics of build-up sequences are associated with the quality of scoring opportunities.
+
+# Data Science Questions
+
+The analytical component of the project also considers several methodological questions:
+
+- How can football event data be processed to identify meaningful attacking sequences?
+- Which variables best represent passing behaviour and attacking patterns?
+- Can clustering identify distinct types of attacking sequences within the dataset?
+- Which features are most useful for predicting high-xG shots?
+- How effectively can supervised learning models distinguish between higher- and lower-quality scoring opportunities?
+
+# Project Approach
+
+The project follows a data science workflow consisting of:
+
+1. **Data Collection:** Obtaining and preparing the football event data used in the analysis.
+2. **Data Cleaning:** Processing the raw data and selecting relevant variables for analysis.
+3. **Exploratory Data Analysis:** Examining passing behaviour, attacking sequences and shot characteristics.
+4. **Unsupervised Learning:** Applying clustering techniques to identify recurring attacking patterns.
+5. **Supervised Learning:** Developing classification models to investigate the prediction of shot quality.
+
+# References
+
+Anzer, G. and Bauer, P. (2021). A Goal Scoring Probability Model for Shots Based on Synchronized Positional and Event Data in Football (Soccer). *Frontiers in Sports and Active Living*, 3, 624475. https://doi.org/10.3389/fspor.2021.624475
+
+Caicedo-Parada, S., Lago-Peñas, C. and Ortega-Toro, E. (2020). Passing Networks and Tactical Action in Football: A Systematic Review. *International Journal of Environmental Research and Public Health*, 17(18), 6649. https://doi.org/10.3390/ijerph17186649
+
+Dwyer, D., Kim, E. and Angelova, M. (2024). Predicting goal probabilities with improved xG models using event sequences in association football. *PLOS ONE*. https://doi.org/10.1371/journal.pone.0312278
+
+Fernández-Navarro, J., Fradua, L., Zubillaga, A. and McRobert, A. P. (2019). Evaluating the effectiveness of styles of play in elite soccer. *International Journal of Sports Science & Coaching*, 14(4). https://doi.org/10.1177/1747954119855361

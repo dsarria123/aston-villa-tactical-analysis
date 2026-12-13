@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Data Collection – Aston Villa Tactical Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Aston Villa Tactical Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical Details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="../data-collection/data-collection.html">
+ <span class="dropdown-text">Data Collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../data-cleaning/data-cleaning.html">
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../EDA/eda.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Unsupervised-Learning/usl.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Supervised-Learning/sl.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../llm_usage_log.html">
+ <span class="dropdown-text">LLM Usage</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../progress_log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#aston-villas-tactical-identity-under-unai-emery" id="toc-aston-villas-tactical-identity-under-unai-emery" class="nav-link active" data-scroll-target="#aston-villas-tactical-identity-under-unai-emery">Aston Villa’s Tactical Identity Under Unai Emery</a>
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">1. Overview</a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#data-collection-objectives" id="toc-data-collection-objectives" class="nav-link" data-scroll-target="#data-collection-objectives">Data Collection Objectives</a></li>
+  <li><a href="#dataset-scope" id="toc-dataset-scope" class="nav-link" data-scroll-target="#dataset-scope">Dataset Scope</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">2. Data Sources</a></li>
+  <li><a href="#data-collection-methods" id="toc-data-collection-methods" class="nav-link" data-scroll-target="#data-collection-methods">3. Data Collection Methods</a></li>
+  <li><a href="#collecting-match-level-data" id="toc-collecting-match-level-data" class="nav-link" data-scroll-target="#collecting-match-level-data">4. Collecting Match-Level Data</a></li>
+  <li><a href="#collecting-event-level-data" id="toc-collecting-event-level-data" class="nav-link" data-scroll-target="#collecting-event-level-data">5. Collecting Event-Level Data</a></li>
+  <li><a href="#collection-results" id="toc-collection-results" class="nav-link" data-scroll-target="#collection-results">6. Collection Results</a></li>
+  <li><a href="#data-validation" id="toc-data-validation" class="nav-link" data-scroll-target="#data-validation">7. Data Validation</a></li>
+  <li><a href="#data-structure-and-format" id="toc-data-structure-and-format" class="nav-link" data-scroll-target="#data-structure-and-format">8. Data Structure and Format</a></li>
+  <li><a href="#examples-of-the-collected-data" id="toc-examples-of-the-collected-data" class="nav-link" data-scroll-target="#examples-of-the-collected-data">9. Examples of the Collected Data</a></li>
+  <li><a href="#reproducibility-and-attribution" id="toc-reproducibility-and-attribution" class="nav-link" data-scroll-target="#reproducibility-and-attribution">10. Reproducibility and Attribution</a></li>
+  <li><a href="#data-collection-limitations" id="toc-data-collection-limitations" class="nav-link" data-scroll-target="#data-collection-limitations">11. Data Collection Limitations</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data Collection</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="aston-villas-tactical-identity-under-unai-emery" class="level2">
+<h2 class="anchored" data-anchor-id="aston-villas-tactical-identity-under-unai-emery">Aston Villa’s Tactical Identity Under Unai Emery</h2>
+<section id="overview" class="level3">
+<h3 class="anchored" data-anchor-id="overview">1. Overview</h3>
+<p>This project investigates Aston Villa’s tactical identity under Unai Emery using historical English Premier League football data.</p>
+<p>The data collection stage obtains match-level and event-level information to provide a foundation for the project’s subsequent analysis.</p>
+</section>
+<section id="research-question" class="level3">
+<h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
+<p>Can Aston Villa’s tactical identity under Unai Emery be identified from event-level data, and how does its predicted effectiveness compare against different Premier League playing styles?</p>
+</section>
+<section id="data-collection-objectives" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-objectives">Data Collection Objectives</h3>
+<ol type="1">
+<li>Retrieve historical Premier League match-level and event-level data.</li>
+<li>Collect information across multiple Premier League seasons.</li>
+<li>Assess data availability and consistency.</li>
+<li>Examine the structure and variables of the collected datasets.</li>
+<li>Save the original datasets locally in a reproducible format.</li>
+</ol>
+</section>
+<section id="dataset-scope" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-scope">Dataset Scope</h3>
+<p>The collection covers seven Premier League seasons, from 2019/20 to 2025/26. Particular attention will be given to 2022/23, 2023/24 and 2024/25, which cover Aston Villa’s seasons under Unai Emery.</p>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">2. Data Sources</h3>
+<p>This project uses the <a href="https://github.com/nlbair/openplay">OpenPlay Python package</a> to retrieve historical English Premier League match-level and event-level data.</p>
+<p>The repository provides documentation and instructions for accessing competition, season, match and event information.</p>
+<p>Two datasets are collected:</p>
+<ul>
+<li><strong>Match-level data:</strong> Includes match dates, teams, scores, managers, formations and other fixture information.</li>
+<li><strong>Event-level data:</strong> Includes individual match actions such as passes, shots, tackles, interceptions, clearances and ball recoveries.</li>
+</ul>
+<p>Both datasets are relevant to the research because they provide information about Premier League fixtures and the individual actions recorded during those matches.</p>
+<p><strong>Data attribution:</strong> The OpenPlay repository identifies its data under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. OpenPlay and its creator will be acknowledged in the project.</p>
+</section>
+<section id="data-collection-methods" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-methods">3. Data Collection Methods</h3>
+<p>Data collection is performed in Python using the OpenPlay package. Pandas is used to inspect and organise the retrieved datasets, while pathlib manages file paths.</p>
+<p>The collection process involves:</p>
+<ol type="1">
+<li>Retrieving match-level data for each selected season.</li>
+<li>Retrieving the corresponding event-level data.</li>
+<li>Saving match records as CSV files.</li>
+<li>Saving event records as compressed CSV files.</li>
+<li>Checking the collected datasets for consistency and completeness.</li>
+</ol>
+<p>Data is collected and saved separately by season. This allows the original files to be managed and inspected individually.</p>
+<p><strong>Tools used:</strong> Python, OpenPlay, Pandas and pathlib.</p>
+<div id="6bae5434" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> openplay <span class="im">as</span> op</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="collecting-match-level-data" class="level3">
+<h3 class="anchored" data-anchor-id="collecting-match-level-data">4. Collecting Match-Level Data</h3>
+<p>The match-level dataset contains one record for each retrieved Premier League fixture. Variables include match identifiers, dates, competing teams, scores, managers and formations.</p>
+<p>The data is retrieved separately for each season and saved as individual CSV files in <code>data/raw-data</code>.</p>
+<div id="c13503db" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Select the seven Premier League seasons</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>seasons <span class="op">=</span> [<span class="st">"2019/20"</span>, <span class="st">"2020/21"</span>, <span class="st">"2021/22"</span>, <span class="st">"2022/23"</span>, <span class="st">"2023/24"</span>, <span class="st">"2024/25"</span>, <span class="st">"2025/26"</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Set the directory for raw data</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>raw_data_dir <span class="op">=</span> Path(<span class="st">"../data/raw-data"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>raw_data_dir.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Collect and save match-level data for each season</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>match_data <span class="op">=</span> {}</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> season <span class="kw">in</span> seasons:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    season_file <span class="op">=</span> season.replace(<span class="st">"/"</span>, <span class="st">"_"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    file_path <span class="op">=</span> raw_data_dir <span class="op">/</span> <span class="ss">f"premier_league_matches_</span><span class="sc">{</span>season_file<span class="sc">}</span><span class="ss">.csv"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> file_path.exists():</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>season<span class="sc">}</span><span class="ss">: File already exists — skipping download."</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        match_data[season] <span class="op">=</span> pd.read_csv(file_path)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Collecting matches for </span><span class="sc">{</span>season<span class="sc">}</span><span class="ss">..."</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        df <span class="op">=</span> op.matches(<span class="st">"eng"</span>, season)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        df.to_csv(file_path, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        match_data[season] <span class="op">=</span> df</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Saved </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss"> matches."</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Match-level collection complete."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="collecting-event-level-data" class="level3">
+<h3 class="anchored" data-anchor-id="collecting-event-level-data">5. Collecting Event-Level Data</h3>
+<p>The event-level dataset records individual actions during Premier League matches. Each row represents an event, such as a pass, shot, tackle, interception or ball recovery.</p>
+<p>Because these datasets contain substantially more records than the match-level data, they are saved as compressed CSV files (<code>.csv.gz</code>) to reduce storage requirements.</p>
+<div id="9e21fbc5" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Collect and save event-level data for each season</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>event_data <span class="op">=</span> {}</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> season <span class="kw">in</span> seasons:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    season_file <span class="op">=</span> season.replace(<span class="st">"/"</span>, <span class="st">"_"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    file_path <span class="op">=</span> <span class="ss">f"../data/raw-data/premier_league_events_</span><span class="sc">{</span>season_file<span class="sc">}</span><span class="ss">.csv.gz"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Path(file_path).exists():</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>season<span class="sc">}</span><span class="ss">: File already exists — skipping download."</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        event_data[season] <span class="op">=</span> pd.read_csv(file_path)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Collecting events for </span><span class="sc">{</span>season<span class="sc">}</span><span class="ss">..."</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        df <span class="op">=</span> op.events(<span class="st">"eng"</span>, season)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        df.to_csv(file_path, index<span class="op">=</span><span class="va">False</span>, compression<span class="op">=</span><span class="st">"gzip"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        event_data[season] <span class="op">=</span> df</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Saved </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">:,}</span><span class="ss"> events."</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Event-level collection complete."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Collecting events for 2019/20...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/miniconda3/lib/python3.13/site-packages/openplay/api.py:167: CoverageWarning: 1 played match(es) in this selection have no event data; see known_gaps()
+  coverage_report(comp, season, warn=True)</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved 608,641 events.
+Collecting events for 2020/21...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/miniconda3/lib/python3.13/site-packages/openplay/api.py:167: CoverageWarning: 1 match(es) in this selection have known data issues; see data_issues()
+  coverage_report(comp, season, warn=True)</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved 606,820 events.
+Collecting events for 2021/22...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/miniconda3/lib/python3.13/site-packages/openplay/api.py:167: CoverageWarning: 3 played match(es) in this selection have no event data; see known_gaps()
+  coverage_report(comp, season, warn=True)
+/opt/miniconda3/lib/python3.13/site-packages/openplay/api.py:167: CoverageWarning: 1 match(es) in this selection have known data issues; see data_issues()
+  coverage_report(comp, season, warn=True)</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved 589,026 events.
+Collecting events for 2022/23...
+Saved 593,560 events.
+Collecting events for 2023/24...
+Saved 606,065 events.
+Collecting events for 2024/25...
+Saved 579,473 events.
+Collecting events for 2025/26...
+Saved 577,884 events.
+Event-level collection complete.</code></pre>
+</div>
+</div>
+</section>
+<section id="collection-results" class="level3">
+<h3 class="anchored" data-anchor-id="collection-results">6. Collection Results</h3>
+<p>The collection process produced match-level and event-level datasets for seven Premier League seasons, covering 2019/20 to 2025/26.</p>
+<p>The following summary displays the number of match records, event records and columns collected for each season.</p>
+<div id="15a18329" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Summarise the collected data for each season</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>collection_summary <span class="op">=</span> []</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> season <span class="kw">in</span> seasons:</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    matches_df <span class="op">=</span> match_data[season]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    events_df <span class="op">=</span> event_data[season]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    collection_summary.append({</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Season"</span>: season,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Matches"</span>: <span class="bu">len</span>(matches_df),</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Match Columns"</span>: <span class="bu">len</span>(matches_df.columns),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Events"</span>: <span class="bu">len</span>(events_df),</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Event Columns"</span>: <span class="bu">len</span>(events_df.columns),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Unique Matches in Events"</span>: events_df[<span class="st">"match_id"</span>].nunique()</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>summary_df <span class="op">=</span> pd.DataFrame(collection_summary)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>display(summary_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Season</th>
+<th data-quarto-table-cell-role="th">Matches</th>
+<th data-quarto-table-cell-role="th">Match Columns</th>
+<th data-quarto-table-cell-role="th">Events</th>
+<th data-quarto-table-cell-role="th">Event Columns</th>
+<th data-quarto-table-cell-role="th">Unique Matches in Events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019/20</td>
+<td>379</td>
+<td>47</td>
+<td>608641</td>
+<td>150</td>
+<td>379</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2020/21</td>
+<td>380</td>
+<td>47</td>
+<td>606820</td>
+<td>152</td>
+<td>380</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2021/22</td>
+<td>377</td>
+<td>47</td>
+<td>589026</td>
+<td>151</td>
+<td>377</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2022/23</td>
+<td>380</td>
+<td>47</td>
+<td>593560</td>
+<td>152</td>
+<td>380</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2023/24</td>
+<td>380</td>
+<td>47</td>
+<td>606065</td>
+<td>152</td>
+<td>380</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2024/25</td>
+<td>380</td>
+<td>47</td>
+<td>579473</td>
+<td>149</td>
+<td>380</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>2025/26</td>
+<td>380</td>
+<td>47</td>
+<td>577884</td>
+<td>152</td>
+<td>380</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="data-validation" class="level3">
+<h3 class="anchored" data-anchor-id="data-validation">7. Data Validation</h3>
+<p>The collected datasets are checked to assess consistency between match-level and event-level records.</p>
+<p>The validation checks identify duplicate match identifiers, event records without a corresponding match record, and matches without associated event records.</p>
+<p>The <code>match_id</code> field is used to compare the two datasets.</p>
+<div id="8533c845" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Check that match IDs are consistent across the match and event datasets</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>validation_results <span class="op">=</span> []</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> season <span class="kw">in</span> seasons:</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    matches_df <span class="op">=</span> match_data[season]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    events_df <span class="op">=</span> event_data[season]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    match_ids <span class="op">=</span> <span class="bu">set</span>(matches_df[<span class="st">"match_id"</span>].dropna())</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    event_match_ids <span class="op">=</span> <span class="bu">set</span>(events_df[<span class="st">"match_id"</span>].dropna())</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    validation_results.append({</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Season"</span>: season,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Duplicate Match IDs"</span>: matches_df[<span class="st">"match_id"</span>].duplicated().<span class="bu">sum</span>(),</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Events Without Match Record"</span>: <span class="bu">len</span>(event_match_ids <span class="op">-</span> match_ids),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Matches Without Events"</span>: <span class="bu">len</span>(match_ids <span class="op">-</span> event_match_ids)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>validation_df <span class="op">=</span> pd.DataFrame(validation_results)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>display(validation_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Season</th>
+<th data-quarto-table-cell-role="th">Duplicate Match IDs</th>
+<th data-quarto-table-cell-role="th">Events Without Match Record</th>
+<th data-quarto-table-cell-role="th">Matches Without Events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019/20</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2020/21</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2021/22</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2022/23</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2023/24</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2024/25</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>2025/26</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The validation checks found no duplicate match identifiers, no event records without a corresponding match record, and no match records without associated event data.</p>
+<p>However, the collection summary shows that 2019/20 contains 379 matches and 2021/22 contains 377 matches, rather than the expected 380. OpenPlay also reported coverage warnings for these seasons.</p>
+<p>The event datasets contain between 149 and 152 columns across seasons, indicating some variation in the available variables.</p>
+</section>
+<section id="data-structure-and-format" class="level3">
+<h3 class="anchored" data-anchor-id="data-structure-and-format">8. Data Structure and Format</h3>
+<p>Both datasets are tabular.</p>
+<p>The match-level dataset contains 47 columns, with each row representing a match. The event-level datasets contain between 149 and 152 columns, with each row representing an individual event.</p>
+<p>The files are stored as standard CSV files for match data and compressed CSV files for event data.</p>
+<p>The following inspection examines the columns and data types of a representative season.</p>
+<div id="bd250b66" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Inspect the structure of the 2024/25 datasets</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>sample_season <span class="op">=</span> <span class="st">"2024/25"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>matches_sample <span class="op">=</span> match_data[sample_season]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>events_sample <span class="op">=</span> event_data[sample_season]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"MATCH-LEVEL DATA"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"----------------"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rows: </span><span class="sc">{</span>matches_sample<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Columns: </span><span class="sc">{</span>matches_sample<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Column names:"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matches_sample.columns.tolist())</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Data types:"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>display(matches_sample.dtypes.to_frame(<span class="st">"Data Type"</span>))</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n\n</span><span class="st">EVENT-LEVEL DATA"</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"----------------"</span>)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rows: </span><span class="sc">{</span>events_sample<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Columns: </span><span class="sc">{</span>events_sample<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">First 30 column names:"</span>)</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(events_sample.columns.tolist()[:<span class="dv">30</span>])</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Data types:"</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>display(events_sample.dtypes.value_counts().to_frame(<span class="st">"Number of Columns"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>MATCH-LEVEL DATA
+----------------
+Rows: 380
+Columns: 47
+
+Column names:
+['match_id', 'comp', 'season', 'competition', 'date', 'kickoff', 'home_team_id', 'home_team', 'away_team_id', 'away_team', 'home_score', 'away_score', 'home_score_90', 'away_score_90', 'home_ht_score', 'away_ht_score', 'extra_time', 'penalty_shootout', 'home_pk_score', 'away_pk_score', 'home_goals_in_events', 'away_goals_in_events', 'home_manager', 'away_manager', 'home_formation', 'away_formation', 'home_avg_age', 'away_avg_age', 'home_country', 'away_country', 'venue', 'attendance', 'referee_id', 'referee', 'weather_code', 'status_code', 'max_period', 'expanded_max_minute', 'n_events', 'n_shots', 'n_own_goals_in_events', 'xg_model', 'in_v1_scope', 'url', 'title', 'scraped_at', 'score_matches_events']
+
+Data types:</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Data Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">match_id</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">comp</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">season</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">competition</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">date</th>
+<td>str</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">kickoff</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_team_id</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">home_team</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">away_team_id</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_team</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_score</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_score</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_score_90</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_score_90</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_ht_score</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_ht_score</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">extra_time</th>
+<td>bool</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">penalty_shootout</th>
+<td>bool</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_pk_score</th>
+<td>float64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_pk_score</th>
+<td>float64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_goals_in_events</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_goals_in_events</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_manager</th>
+<td>str</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_manager</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_formation</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_formation</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_avg_age</th>
+<td>float64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_avg_age</th>
+<td>float64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">home_country</th>
+<td>str</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">away_country</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">venue</th>
+<td>str</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">attendance</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">referee_id</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">referee</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">weather_code</th>
+<td>float64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">status_code</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">max_period</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">expanded_max_minute</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">n_events</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">n_shots</th>
+<td>int64</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">n_own_goals_in_events</th>
+<td>int64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">xg_model</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">in_v1_scope</th>
+<td>bool</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">url</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">title</th>
+<td>str</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scraped_at</th>
+<td>str</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">score_matches_events</th>
+<td>bool</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+
+EVENT-LEVEL DATA
+----------------
+Rows: 579,473
+Columns: 149
+
+First 30 column names:
+['comp', 'season', 'match_id', 'event_id', 'event_id_sub', 'team_event_id', 'minute', 'second', 'expanded_minute', 'period', 'team_id', 'team', 'player_id', 'player', 'type', 'outcome', 'x', 'y', 'end_x', 'end_y', 'is_shot', 'is_goal', 'is_touch', 'xg', 'body_part', 'play_pattern', 'shot_zone', 'shot_target', 'goal_mouth_y', 'goal_mouth_z']
+
+Data types:</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Number of Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">bool</th>
+<td>95</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">float32</th>
+<td>17</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Int32</th>
+<td>14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Int16</th>
+<td>3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">int32</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Int64</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Int8</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">string</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">category</th>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="examples-of-the-collected-data" class="level3">
+<h3 class="anchored" data-anchor-id="examples-of-the-collected-data">9. Examples of the Collected Data</h3>
+<p>The following examples use records from the 2024/25 Premier League season.</p>
+<p>The match-level sample displays five fixtures. The event-level sample displays ten actions recorded during the 32nd minute of a match.</p>
+<p>These examples illustrate the structure of the collected datasets without displaying the complete files.</p>
+<div id="5a89283d" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Display sample match-level records</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Example: Match-Level Data"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>display(matches_sample.head(<span class="dv">5</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Display event-level records from the 32nd minute</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Example: Event-Level Data (32nd minute)"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>event_sample <span class="op">=</span> events_sample[events_sample[<span class="st">"minute"</span>].between(<span class="dv">32</span>, <span class="dv">32</span>)].head(<span class="dv">10</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>display(</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    event_sample[</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        [</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"minute"</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">"second"</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>            <span class="st">"team"</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>            <span class="st">"player"</span>,</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">"type"</span>,</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>            <span class="st">"outcome"</span>,</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>            <span class="st">"x"</span>,</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>            <span class="st">"y"</span>,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">"end_x"</span>,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">"end_y"</span>,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">"is_shot"</span>,</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>            <span class="st">"is_goal"</span>,</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">"xg"</span></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Example: Match-Level Data</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">match_id</th>
+<th data-quarto-table-cell-role="th">comp</th>
+<th data-quarto-table-cell-role="th">season</th>
+<th data-quarto-table-cell-role="th">competition</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">kickoff</th>
+<th data-quarto-table-cell-role="th">home_team_id</th>
+<th data-quarto-table-cell-role="th">home_team</th>
+<th data-quarto-table-cell-role="th">away_team_id</th>
+<th data-quarto-table-cell-role="th">away_team</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">expanded_max_minute</th>
+<th data-quarto-table-cell-role="th">n_events</th>
+<th data-quarto-table-cell-role="th">n_shots</th>
+<th data-quarto-table-cell-role="th">n_own_goals_in_events</th>
+<th data-quarto-table-cell-role="th">xg_model</th>
+<th data-quarto-table-cell-role="th">in_v1_scope</th>
+<th data-quarto-table-cell-role="th">url</th>
+<th data-quarto-table-cell-role="th">title</th>
+<th data-quarto-table-cell-role="th">scraped_at</th>
+<th data-quarto-table-cell-role="th">score_matches_events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1821049</td>
+<td>eng</td>
+<td>2425</td>
+<td>Premier League</td>
+<td>2024-08-16</td>
+<td>2024-08-16T20:00:00</td>
+<td>32</td>
+<td>Man Utd</td>
+<td>170</td>
+<td>Fulham</td>
+<td>...</td>
+<td>96</td>
+<td>1581</td>
+<td>24</td>
+<td>0</td>
+<td>openplay_xg_v1</td>
+<td>True</td>
+<td>https://www.whoscored.com/matches/1821049/live</td>
+<td>Manchester United 1-0 Fulham - Premier League ...</td>
+<td>2026-11-03T04:09:10Z</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1821050</td>
+<td>eng</td>
+<td>2425</td>
+<td>Premier League</td>
+<td>2024-08-17</td>
+<td>2024-08-17T12:30:00</td>
+<td>165</td>
+<td>Ipswich</td>
+<td>26</td>
+<td>Liverpool</td>
+<td>...</td>
+<td>100</td>
+<td>1541</td>
+<td>25</td>
+<td>0</td>
+<td>openplay_xg_v1</td>
+<td>True</td>
+<td>https://www.whoscored.com/matches/1821050/live</td>
+<td>Ipswich 0-2 Liverpool - Premier League 2024/20...</td>
+<td>2026-11-03T04:08:29Z</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1821052</td>
+<td>eng</td>
+<td>2425</td>
+<td>Premier League</td>
+<td>2024-08-17</td>
+<td>2024-08-17T15:00:00</td>
+<td>13</td>
+<td>Arsenal</td>
+<td>161</td>
+<td>Wolves</td>
+<td>...</td>
+<td>97</td>
+<td>1408</td>
+<td>27</td>
+<td>0</td>
+<td>openplay_xg_v1</td>
+<td>True</td>
+<td>https://www.whoscored.com/matches/1821052/live</td>
+<td>Arsenal 2-0 Wolves - Premier League 2024/2025 ...</td>
+<td>2026-11-03T04:08:34Z</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1821054</td>
+<td>eng</td>
+<td>2425</td>
+<td>Premier League</td>
+<td>2024-08-17</td>
+<td>2024-08-17T15:00:00</td>
+<td>31</td>
+<td>Everton</td>
+<td>211</td>
+<td>Brighton</td>
+<td>...</td>
+<td>105</td>
+<td>1532</td>
+<td>19</td>
+<td>0</td>
+<td>openplay_xg_v1</td>
+<td>True</td>
+<td>https://www.whoscored.com/matches/1821054/live</td>
+<td>Everton 0-3 Brighton - Premier League 2024/202...</td>
+<td>2026-11-03T04:08:29Z</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1821055</td>
+<td>eng</td>
+<td>2425</td>
+<td>Premier League</td>
+<td>2024-08-17</td>
+<td>2024-08-17T15:00:00</td>
+<td>23</td>
+<td>Newcastle</td>
+<td>18</td>
+<td>Southampton</td>
+<td>...</td>
+<td>100</td>
+<td>1401</td>
+<td>22</td>
+<td>0</td>
+<td>openplay_xg_v1</td>
+<td>True</td>
+<td>https://www.whoscored.com/matches/1821055/live</td>
+<td>Newcastle 1-0 Southampton - Premier League 202...</td>
+<td>2026-11-03T04:08:16Z</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 47 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Example: Event-Level Data (32nd minute)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">minute</th>
+<th data-quarto-table-cell-role="th">second</th>
+<th data-quarto-table-cell-role="th">team</th>
+<th data-quarto-table-cell-role="th">player</th>
+<th data-quarto-table-cell-role="th">type</th>
+<th data-quarto-table-cell-role="th">outcome</th>
+<th data-quarto-table-cell-role="th">x</th>
+<th data-quarto-table-cell-role="th">y</th>
+<th data-quarto-table-cell-role="th">end_x</th>
+<th data-quarto-table-cell-role="th">end_y</th>
+<th data-quarto-table-cell-role="th">is_shot</th>
+<th data-quarto-table-cell-role="th">is_goal</th>
+<th data-quarto-table-cell-role="th">xg</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">550</th>
+<td>32</td>
+<td>5</td>
+<td>Fulham</td>
+<td>Bernd Leno</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>5.000000</td>
+<td>45.200001</td>
+<td>9.300000</td>
+<td>74.000000</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">551</th>
+<td>32</td>
+<td>8</td>
+<td>Fulham</td>
+<td>Calvin Bassey</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>14.700000</td>
+<td>79.500000</td>
+<td>25.100000</td>
+<td>75.900002</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">552</th>
+<td>32</td>
+<td>9</td>
+<td>Fulham</td>
+<td>Emile Smith Rowe</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>25.100000</td>
+<td>75.900002</td>
+<td>7.100000</td>
+<td>65.699997</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">553</th>
+<td>32</td>
+<td>12</td>
+<td>Fulham</td>
+<td>Bernd Leno</td>
+<td>Pass</td>
+<td>Unsuccessful</td>
+<td>5.300000</td>
+<td>72.199997</td>
+<td>43.400002</td>
+<td>94.800003</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">554</th>
+<td>32</td>
+<td>15</td>
+<td>Man Utd</td>
+<td>Noussair Mazraoui</td>
+<td>Aerial</td>
+<td>Successful</td>
+<td>56.599998</td>
+<td>7.800000</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">555</th>
+<td>32</td>
+<td>15</td>
+<td>Fulham</td>
+<td>Antonee Robinson</td>
+<td>Aerial</td>
+<td>Unsuccessful</td>
+<td>43.400002</td>
+<td>92.199997</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">556</th>
+<td>32</td>
+<td>15</td>
+<td>Man Utd</td>
+<td>Noussair Mazraoui</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>56.599998</td>
+<td>11.900000</td>
+<td>66.099998</td>
+<td>4.700000</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">557</th>
+<td>32</td>
+<td>17</td>
+<td>Man Utd</td>
+<td>Amad Diallo</td>
+<td>BallRecovery</td>
+<td>Successful</td>
+<td>67.300003</td>
+<td>5.500000</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">558</th>
+<td>32</td>
+<td>17</td>
+<td>Man Utd</td>
+<td>Amad Diallo</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>67.300003</td>
+<td>5.500000</td>
+<td>72.800003</td>
+<td>9.200000</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">559</th>
+<td>32</td>
+<td>18</td>
+<td>Man Utd</td>
+<td>Bruno Fernandes</td>
+<td>Pass</td>
+<td>Successful</td>
+<td>73.800003</td>
+<td>8.600000</td>
+<td>70.400002</td>
+<td>9.400000</td>
+<td>False</td>
+<td>False</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The match-level records illustrate how fixture information is organised, including teams, dates and scores.</p>
+<p>The event-level records demonstrate how individual actions are recorded with timestamps, player information, event classifications and pitch coordinates.</p>
+<p>The <code>match_id</code> field provides the link between the match-level and event-level datasets.</p>
+</section>
+<section id="reproducibility-and-attribution" class="level3">
+<h3 class="anchored" data-anchor-id="reproducibility-and-attribution">10. Reproducibility and Attribution</h3>
+<p>The collection can be reproduced using the code provided in this notebook and the OpenPlay Python package.</p>
+<p>To repeat the collection, install the required Python libraries, specify the seasons, and execute the match-level and event-level retrieval cells.</p>
+<p>The code checks whether files already exist before downloading them, avoiding unnecessary retrieval and accidental overwriting of existing files.</p>
+<p>The raw datasets are stored locally rather than uploaded to GitHub. The collection notebook and the <a href="https://github.com/nlbair/openplay">OpenPlay repository</a> provide the source information and code needed to reproduce the collection.</p>
+<p>The underlying retrieval mechanism and its eligibility under the assignment’s API requirement are still awaiting confirmation from the course instructor.</p>
+</section>
+<section id="data-collection-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-limitations">11. Data Collection Limitations</h3>
+<p>Several limitations were identified during collection:</p>
+<ul>
+<li>The 2019/20 dataset contains 379 matches rather than 380.</li>
+<li>The 2021/22 dataset contains 377 matches rather than 380.</li>
+<li>Event-level datasets contain between 149 and 152 columns across seasons.</li>
+<li>The underlying data retrieval mechanism requires further clarification.</li>
+<li>The event-level data contains a large number of variables and will require additional inspection during subsequent data preparation.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
