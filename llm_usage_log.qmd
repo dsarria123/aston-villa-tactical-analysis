@@ -1,0 +1,23 @@
+# LLM Usage Log
+
+LLM tools were used in the following ways for the tasks below.
+
+## Writing
+
+- Proofreading and improving grammar.
+- Rewording sentences to improve clarity.
+- Reformatting notes and ideas into paragraphs.
+- Making technical explanations easier to understand.
+
+## Code
+
+- Explaining Python code and functions.
+- Helping identify and understand coding errors.
+- Code commenting and explanatory documentation.
+- Suggesting improvements to code readability.
+
+## Research and Analysis
+
+- Clarifying statistical and model evaluation metrics.
+- Providing feedback on the explanations and conclusions.
+- Used to summarize in the literature reviews.

@@ -1,0 +1,153 @@
+---
+title: "Understanding Aston Villa's Attacking Style Under Unai Emery"
+subtitle: "What Premier League event data reveals about build-up play and chance quality"
+author: "Diego Sarria"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-fold: false
+    embed-resources: true
+    theme: cosmo
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Executive Summary
+
+Since Unai Emery took charge, Aston Villa have developed a recognisable approach to attacking play. This project uses Premier League event data to look beyond match results and examine how Villa move the ball, which attacking patterns they use most often, and whether those patterns help explain the quality of the chances they create.
+
+Three findings stand out. First, Villa's build-up relies on short-to-medium passing, with central and right-central areas featuring prominently. Second, compared with the wider Premier League, Villa use right-sided attacking sequences more frequently. Finally, information about the build-up can help estimate shot quality, although it is not enough on its own to predict the best chances reliably.
+
+The main takeaway is that Villa's attacking identity is reflected in the frequency with which they use certain patterns, rather than in completely unique types of attacking sequences. Build-up data can help describe and monitor these tendencies, but it should be combined with information about the shot and defensive situation to provide a fuller picture.
+
+# Introduction and Objectives
+
+Goals and results tell us what happened at the end of an attack, but they do not always explain how a team created the opportunity. This project looks at the actions leading up to shots, with a particular focus on Aston Villa from Unai Emery's first competitive match in November 2022.
+
+The analysis aims to answer three main questions:
+
+1. What does Aston Villa's attacking build-up look like under Unai Emery?
+2. What recurring types of attacking sequences appear across the Premier League, and how often does Villa use them?
+3. Can characteristics of a build-up help indicate whether the resulting shot is likely to be a good chance?
+
+# Data Overview
+
+The project uses event-level data from Premier League matches across the 2019/20 to 2025/26 seasons. Each event records an action during a match, such as a pass or shot, alongside information about the team, player, time and location on the pitch.
+
+The exploratory analysis focuses on Villa's Premier League matches from 6 November 2022 onwards. This includes:
+
+- 139 matches
+- 103,748 Villa events
+- 66,844 passes
+- 1,761 shots with an xG value
+
+For the league-wide comparison, attacking sequences were created by grouping events from the same team when they occurred in the same match period and no more than 10 seconds apart. This produced 309,237 sequences across 28 teams for the clustering analysis.
+
+These sequences are practical approximations rather than confirmed possessions, as the event data used does not provide a possession identifier.
+
+# Understanding Villa's Attacking Build-up
+
+Villa completed 82.7% of their passes in the matches examined. The average pass length was 21.65, with a median of 18.81. Just over half of passes were classified as forward (53.2%), compared with 32.3% backward and 14.5% sideways.
+
+The heatmaps below show where Villa's passes began and where they ended. The red heatmap highlights the starting locations, while the blue heatmap shows the ending locations. Darker areas represent locations with a higher concentration of passes.
+
+::: {layout-ncol=2}
+![Starting locations of Aston Villa passes under Unai Emery.](figures/passstartinglocation.png)
+
+![Ending locations of Aston Villa passes under Unai Emery.](figures/passendinglocation.png)
+:::
+
+*Figure 1. Starting and ending locations of Aston Villa passes under Unai Emery.*
+
+The starting locations show activity across deeper areas and central parts of the pitch. The ending locations show a greater concentration in more advanced areas, particularly in central and wide attacking positions. This suggests that Villa build attacks from deeper positions before moving the ball towards the opposition goal.
+
+The analysis of Villa's higher-xG shots provides a more focused view of chance creation. The 75th percentile was used to identify the top quarter of Villa's shots by xG, producing 441 high-xG shots.
+
+Looking at the 20 seconds before these shots, passing activity frequently involved central and right-sided areas. Midfielders and full-backs appeared regularly in these build-ups. Youri Tielemans and John McGinn were prominent, while Lucas Digne, Matty Cash and Ezri Konsa also featured frequently.
+
+The most common consecutive passing combinations included Matty Cash to Leon Bailey and Ezri Konsa to John McGinn, each appearing 13 times.
+
+This suggests that Villa's chance creation is not limited to the forwards. Players from deeper positions and the full-backs also contribute to moving the ball into dangerous areas. However, the 20-second window is an approximation and may include events from more than one phase of possession.
+
+# Comparing Villa with the Premier League
+
+The clustering analysis grouped attacking sequences according to their passing behaviour, duration, player involvement, pitch position and progression. Four broad patterns were identified:
+
+- **Cluster 0:** Right-sided attacking sequences.
+- **Cluster 1:** Left-sided attacking sequences.
+- **Cluster 2:** Longer possession sequences involving more passes, time and players.
+- **Cluster 3:** More progressive sequences involving longer passes and greater forward progression.
+
+The groups overlap, so they should be understood as recurring tendencies rather than four completely separate styles of play. K-Means provided the most useful grouping for comparison, although its silhouette score of 0.161 indicates that separation between the groups is modest.
+
+The clearest difference for Villa is how frequently it uses each pattern. Cluster 0 accounts for 38.98% of Villa's sequences under Emery, compared with 32.03% across the Premier League. Villa also has smaller shares of the longer-possession and more-progressive patterns.
+
+![Aston Villa under Emery compared with the Premier League cluster distribution.](figures/clustercomparison.png)
+
+*Figure 2. Share of attacking sequences in each K-Means cluster for Aston Villa under Emery compared with the Premier League.*
+
+The distribution also remains broadly consistent across Emery's four seasons in the dataset. Cluster 0 is Villa's most common pattern in each season, accounting for roughly 37% to 40% of sequences.
+
+This suggests continuity in Villa's overall mix of attacking patterns during the period examined. Importantly, Villa's sequences are generally similar to league-average sequences within each cluster. The difference is more about the frequency with which Villa uses particular patterns than about producing entirely different types of attacks.
+
+# Predicting Shot Quality
+
+The final part of the project tested whether information from the 20 seconds before a shot could help estimate the quality of the resulting chance.
+
+The models used characteristics of the preceding attacking sequence, including pass count, player involvement, pass length, passing direction, pass completion and ball progression.
+
+Three prediction tasks were tested:
+
+- Estimating the numerical xG value of a shot.
+- Identifying whether a shot belonged to the top quarter of xG values.
+- Classifying shots into low-, medium- or high-xG groups.
+
+The Random Forest model performed best across the three tasks, but the results show clear limitations:
+
+- **Regression:** The model achieved an R² of 0.131, meaning the build-up features explained only a modest share of the variation in shot quality.
+- **Binary classification:** It achieved a ROC-AUC of 0.732 and a recall of 0.661 when identifying high-xG shots. It identified a useful share of high-quality chances, but also produced a considerable number of false positives.
+- **Multiclass classification:** It achieved 51.1% accuracy when separating shots into three quality groups. Medium-xG shots were particularly difficult to distinguish.
+
+The feature importance analysis helps explain which aspects of the build-up mattered most to the binary classification model.
+
+![Random Forest feature importance for high-xG classification.](figures/featureimportant.png)
+
+*Figure 3. Relative importance of attacking sequence features in the Random Forest high-xG classification model.*
+
+The most influential features were net x progression, average pass ending position and average pass length. This suggests that how far the ball moves forward, where passes finish and the length of those passes contain useful information when estimating the quality of a resulting shot.
+
+However, build-up characteristics alone cannot explain the full quality of a chance. Factors such as shot location, defensive pressure, body position and goalkeeper positioning are also important.
+
+# Practical Implications
+
+For coaches and analysts, these findings offer a way to describe Villa's attacking habits using more than goals, assists or possession totals.
+
+- **Monitor the right-sided build-up pattern.** It is more common in Villa's sequences than in the league overall. Analysts could monitor whether this remains a strength and how opponents respond to it.
+- **Recognise the contribution of defenders and full-backs.** Players such as Cash, Digne and Konsa regularly feature in the build-up to Villa's better shooting opportunities.
+- **Use progression as an attacking indicator.** The importance of net progression and pass ending position suggests that moving the ball into advanced areas is worth monitoring.
+- **Treat predictions as supporting information.** Build-up characteristics can help identify potentially good opportunities, but should not replace analysis of the actual shot and defensive situation.
+
+# Limitations and Next Steps
+
+There are several reasons to be cautious about the results.
+
+First, the attacking sequences are approximations based on event timing and team changes, rather than verified possessions. The supervised models also use a 20-second look-back window, which may include events that were not part of one continuous attack.
+
+Second, the models focus on build-up features and do not fully account for important details at the moment of the shot, including shot location, defensive pressure, body position and goalkeeper positioning. This helps explain why their predictive performance is moderate.
+
+Finally, the clustering groups overlap, and the differences between Villa and the league should be treated as tendencies rather than proof of a fixed tactical system. The analysis is descriptive and predictive; it does not establish that a particular pattern causes better chances or results.
+
+A useful next step would be to combine the build-up features with shot-level and defensive information, then test whether the findings hold against different opponents and match situations.
+
+# Conclusion
+
+The analysis suggests that Aston Villa under Unai Emery have a fairly consistent attacking profile. Their build-up involves short-to-medium passing, frequent use of central and right-central areas, and regular contributions from midfielders and full-backs.
+
+Compared with the Premier League, Villa use right-sided attacking sequences more often, while the characteristics of those sequences remain broadly similar to league-wide patterns.
+
+Build-up data also provides some information about the quality of the shot that follows, particularly through ball progression and pass location. However, it cannot tell the whole story. Overall, event data provides a useful way to understand how Villa construct attacks and identify patterns worth monitoring, while a fuller assessment of chance quality requires information about what happens at the moment of the shot.

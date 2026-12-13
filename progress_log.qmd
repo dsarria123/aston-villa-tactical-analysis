@@ -1,0 +1,55 @@
+# Progress Log
+
+This is a record of the work I completed on my project over the four weeks.
+
+## Week 1: 16–22 November
+
+### EDA
+- Got familiar with the Premier League dataset and worked out which parts of it I needed for the project.
+- Decided to focus on Aston Villa under Unai Emery.
+- Started cleaning the data and looking at Villa's passing statistics.
+- Looked at pass completion, pass length and whether passes were forward, backwards or sideways.
+- Started making heatmaps to see where Villa were playing their passes.
+
+## Week 2: 23–29 November
+
+### EDA
+- Continued working on the passing heatmaps and looked at where Villa were most active on the pitch.
+- Looked at shots with high xG and the events leading up to them.
+- Explored which players were most involved in certain passing combinations.
+- Finished the main EDA work and started thinking about how I could use these findings in the machine learning part.
+
+### Unsupervised Learning
+- Started working on the full Premier League dataset rather than just Aston Villa.
+- Worked on splitting the event data into attacking sequences so I could compare different teams.
+
+## Week 3: 30 November–6 December
+
+### Unsupervised Learning
+- Created features for each attacking sequence, including pass length, duration, passing direction and player involvement.
+- Used PCA to reduce the number of dimensions and understand the data better.
+- Tried K-Means, DBSCAN and hierarchical clustering.
+- Compared the results and looked at which method made the most sense to use.
+- Looked at how often Aston Villa used each of the attacking patterns compared with the rest of the league.
+
+### Supervised Learning
+- Started preparing the data for the shot quality models.
+- Set up the regression, binary classification and multiclass classification tasks.
+- Worked out which features from the events before a shot could be used to predict its xG.
+
+## Week 4: 7–12 December
+
+### Supervised Learning
+- Trained the different models for all three tasks.
+- Compared Linear Regression, Random Forest and Gradient Boosting for regression.
+- Tested Logistic Regression, Random Forest and Gradient Boosting for classification.
+- Compared the results using the evaluation metrics and confusion matrices.
+- Looked at feature importance to see which parts of the attacking sequences mattered most.
+- Wrote up what the models were able to predict and where they struggled.
+
+### Final Report
+- Started bringing the findings from all three parts of the project together.
+- Wrote the final report and explained the main results.
+- Added the practical implications and limitations of the analysis.
+- Went back through the report and notebooks to check that everything was consistent.
+- Made final edits before submitting.

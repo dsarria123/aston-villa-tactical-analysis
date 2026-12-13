@@ -1,0 +1,23 @@
+---
+title: "Literature Review"
+---
+
+## Literature Review
+
+There is a lot of research looking at how football teams play and how data can be used to understand attacking patterns. A common way of studying this is through passing data, as passes can show how teams move the ball and how players work together. Caicedo-Parada et al. (2020) reviewed research on passing networks and found that these can help identify important players, areas of the pitch and patterns in a team's attacking play. This is useful for looking at Aston Villa's build-up under Unai Emery, particularly the areas they use and the players involved.
+
+Other studies have looked at how different teams can be identified by their passing styles. In their study, Consistency and Identifiability of Football Teams, (2020) compared passing patterns between teams and across matches. Their work suggests that teams can develop recognisable patterns, although these patterns may change depending on the match. Fernández-Navarro et al. (2019) also examined different styles of play in the Premier League, including direct play, counterattacks and possession-based approaches. They found that the effectiveness of these styles can depend on factors such as the scoreline, venue and strength of the opposition. This is relevant because Villa's attacking approach should be considered in the context of the matches they played, rather than assuming their style is always the same.
+
+Expected goals (xG) is another important part of football analytics. It estimates the likelihood that a shot will result in a goal, based on characteristics of the chance. Anzer and Bauer (2021) developed an xG model using event and player-position data, showing how information about the situation around a shot can help estimate its quality. More recently, Dwyer et al. (2024) investigated whether the events leading up to a shot could improve xG predictions. Their findings showed that including information from preceding events can improve the model compared with using shot information alone. This supports the approach in this project of looking at the attacking events before a shot, rather than only considering the shot itself.
+
+Although there is research on football playing styles, passing patterns and xG, this project applies these ideas to Aston Villa during Unai Emery's time as manager. The focus is not to claim that Villa have a completely unique style, but to investigate which attacking patterns appear most often and whether the characteristics of their build-up can help explain the quality of the chances they create.
+
+## References
+
+Anzer, G. and Bauer, P. (2021). A Goal Scoring Probability Model for Shots Based on Synchronized Positional and Event Data in Football (Soccer). *Frontiers in Sports and Active Living*, 3, 624475. https://doi.org/10.3389/fspor.2021.624475
+
+Caicedo-Parada, S., Lago-Peñas, C. and Ortega-Toro, E. (2020). Passing Networks and Tactical Action in Football: A Systematic Review. *International Journal of Environmental Research and Public Health*, 17(18), 6649. https://doi.org/10.3390/ijerph17186649
+
+Dwyer, D., Kim, E. and Angelova, M. (2024). Predicting goal probabilities with improved xG models using event sequences in association football. *PLOS ONE*. https://doi.org/10.1371/journal.pone.0312278
+
+Fernández-Navarro, J., Fradua, L., Zubillaga, A. and McRobert, A. P. (2019). Evaluating the effectiveness of styles of play in elite soccer. *International Journal of Sports Science & Coaching*, 14(4). https://doi.org/10.1177/1747954119855361

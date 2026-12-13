@@ -1,6 +1,8 @@
 # Raw data should not be uploaded
 data/raw-data/*
 !data/raw-data/.gitkeep
+data/processed-data/*
+!data/processed-data/.gitkeep
 
 # Python files
 __pycache__/
